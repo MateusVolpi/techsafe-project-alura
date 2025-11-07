@@ -1,0 +1,20 @@
+image:
+  repository: kennethreitz/httpbin
+  tag: "latest"
+
+containerPort: 80
+service:
+  port: 80
+
+env:
+  APP_ENV: "prod"
+
+readiness:
+  path: /status/200
+  initialDelaySeconds: 3
+  periodSeconds: 5
+
+liveness:
+  path: /status/200
+  initialDelaySeconds: 5
+  periodSeconds: 10

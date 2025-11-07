@@ -1,0 +1,17 @@
+image:
+  repository: nginx
+  tag: "alpine"
+
+containerPort: 80
+service:
+  port: 80
+
+readiness:
+  path: /
+  initialDelaySeconds: 3
+  periodSeconds: 5
+
+liveness:
+  path: /
+  initialDelaySeconds: 5
+  periodSeconds: 10
